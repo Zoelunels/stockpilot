@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "ffae0b67-3126-47af-b048-b30f984acc20",
+      "pickBinId": "ee8d4a0f-0579-4f0f-a450-65a0599a61b8",
+      "binCode": "P-01",
+      "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "name": "Mineral water 600 ml",
+      "minQty": 24,
+      "maxQty": 96,
+      "onHand": 0,
+      "openTaskId": "3b5ae86b-2f74-4e57-92ce-dad33b913675"
+    },
+    {
+      "id": "b320cd24-fc0f-414f-a0a2-664fe1f3c2ef",
+      "pickBinId": "217f99a7-41d7-4c61-9192-bc328518f4b5",
+      "binCode": "P-02",
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "minQty": 12,
+      "maxQty": 48,
+      "onHand": 0,
+      "openTaskId": "9b3c8373-3da0-4536-85ff-26f5c9d299cc"
+    },
+    {
+      "id": "fd0c51df-4802-4401-aa7e-5a9b34fc11ba",
+      "pickBinId": "b95fff08-c997-4970-9c48-09aa37416b92",
+      "binCode": "P-03",
+      "productId": "87247f3b-6a3b-40f5-b707-9d4ddd8a585d",
+      "sku": "NDL-CUP",
+      "name": "Cup noodles",
+      "minQty": 24,
+      "maxQty": 96,
+      "onHand": 0,
+      "openTaskId": "ca55fe8e-a66d-44f3-adf1-414e84d97e8a"
+    }
+  ]
+}

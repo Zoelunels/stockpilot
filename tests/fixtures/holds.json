@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "459871ec-e524-4aef-b45a-89038985b8b3",
+      "binId": null,
+      "binCode": null,
+      "lotId": "97aa53fa-aaea-4be0-9edb-e20ca7ffe932",
+      "lotCode": "YG0315",
+      "expiry": "2027-03-22",
+      "sku": "YGT-200",
+      "reason": "Supplier quality query (synthetic)",
+      "status": "active",
+      "createdAt": "2027-03-13T08:00:00.000Z"
+    }
+  ]
+}

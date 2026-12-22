@@ -1,0 +1,13 @@
+node_modules
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example
+*.log
+test-results/
+playwright-report/
+.claude/
+screenshots/
+!docs/screenshots/
+.vitest/

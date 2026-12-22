@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "63985c1d-d26b-421d-aed8-c2a53836a9ae",
+      "binId": "45d7ceb3-a101-4d67-bb00-ae6ed5af52c5",
+      "binCode": "A-05",
+      "status": "review",
+      "reason": "cycle",
+      "createdAt": "2027-03-15T01:00:00.000Z",
+      "countedByMe": false
+    },
+    {
+      "id": "ad7fa5c5-3375-4e9f-961c-60dd4bdfb4b7",
+      "binId": "217f99a7-41d7-4c61-9192-bc328518f4b5",
+      "binCode": "P-02",
+      "status": "planned",
+      "reason": "short_pick",
+      "createdAt": "2027-03-10T03:32:00.000Z",
+      "countedByMe": false
+    }
+  ]
+}

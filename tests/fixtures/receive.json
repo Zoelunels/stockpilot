@@ -1,0 +1,13 @@
+{
+  "receiptId": "dc5ecd93-ebc2-48c9-bfcf-df56ea610c73",
+  "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+  "qty": 24,
+  "lotId": null,
+  "lot": null,
+  "expiry": null,
+  "binId": "66dafb83-efa7-4e8d-b158-eeb3dd5809e9",
+  "binCode": "RECV",
+  "damaged": false,
+  "lineReceived": 144,
+  "lineExpected": 240
+}

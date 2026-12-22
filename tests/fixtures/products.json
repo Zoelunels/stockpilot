@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "id": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "baseUom": "EA",
+      "lotTracked": true,
+      "expiryTracked": true,
+      "active": true
+    },
+    {
+      "id": "87247f3b-6a3b-40f5-b707-9d4ddd8a585d",
+      "sku": "NDL-CUP",
+      "name": "Cup noodles",
+      "baseUom": "EA",
+      "lotTracked": true,
+      "expiryTracked": true,
+      "active": true
+    },
+    {
+      "id": "67d735bf-c595-43b2-806f-07069f9bdee5",
+      "sku": "OIL-2L",
+      "name": "Cooking oil 2 l",
+      "baseUom": "EA",
+      "lotTracked": true,
+      "expiryTracked": true,
+      "active": true
+    },
+    {
+      "id": "e5058f29-8fe6-4da2-bd44-1b36f49930bb",
+      "sku": "RICE-5KG",
+      "name": "Rice 5 kg",
+      "baseUom": "EA",
+      "lotTracked": true,
+      "expiryTracked": false,
+      "active": true
+    },
+    {
+      "id": "b6e4cf3c-f8b4-4310-bbef-99f9d9edb0c6",
+      "sku": "SOAP-BAR",
+      "name": "Bar soap",
+      "baseUom": "EA",
+      "lotTracked": false,
+      "expiryTracked": false,
+      "active": true
+    },
+    {
+      "id": "c5323d25-8ca5-44c4-9fb9-8dc339dee56a",
+      "sku": "WTR-1500",
+      "name": "Mineral water 1.5 l",
+      "baseUom": "EA",
+      "lotTracked": false,
+      "expiryTracked": false,
+      "active": true
+    },
+    {
+      "id": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "name": "Mineral water 600 ml",
+      "baseUom": "EA",
+      "lotTracked": false,
+      "expiryTracked": false,
+      "active": true
+    },
+    {
+      "id": "e33567e4-aed0-4674-ba5b-cc8aa9faea6f",
+      "sku": "YGT-200",
+      "name": "Yoghurt drink 200 ml",
+      "baseUom": "EA",
+      "lotTracked": true,
+      "expiryTracked": true,
+      "active": true
+    }
+  ],
+  "total": 8
+}

@@ -1,0 +1,70 @@
+{
+  "id": "8510c612-1ada-4315-9659-8492bc3e839d",
+  "warehouseId": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "number": "SO-5001",
+  "customer": "Warung Kenanga (synthetic)",
+  "shipBy": null,
+  "minShelfLifeDays": null,
+  "status": "shipped",
+  "packages": 2,
+  "createdAt": "2027-03-04T03:00:00.000Z",
+  "shippedAt": "2027-03-04T04:54:00.000Z",
+  "lines": [
+    {
+      "id": "6b70e1bc-af2f-41e5-bd4a-b890b941f935",
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "qty": 24,
+      "picked": 24,
+      "shipped": 24,
+      "open": 0,
+      "short": 0
+    },
+    {
+      "id": "0c951771-049f-48db-af83-4f86ec39cf44",
+      "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "name": "Mineral water 600 ml",
+      "qty": 48,
+      "picked": 48,
+      "shipped": 48,
+      "open": 0,
+      "short": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "14782330-71b8-464c-8125-4e3af7e5ace8",
+      "lineId": "0c951771-049f-48db-af83-4f86ec39cf44",
+      "binId": "ee8d4a0f-0579-4f0f-a450-65a0599a61b8",
+      "binCode": "P-01",
+      "pickSeq": 1,
+      "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "lotId": null,
+      "lotCode": null,
+      "expiry": null,
+      "qty": 48,
+      "picked": 48,
+      "status": "done",
+      "pickedAt": "2027-03-04T03:32:00.000Z"
+    },
+    {
+      "id": "bff8c190-c32c-4332-a695-685e8584429d",
+      "lineId": "6b70e1bc-af2f-41e5-bd4a-b890b941f935",
+      "binId": "217f99a7-41d7-4c61-9192-bc328518f4b5",
+      "binCode": "P-02",
+      "pickSeq": 2,
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "lotId": "57ac03ba-9892-4ad7-9db9-a1766c52f48a",
+      "lotCode": "MK2701",
+      "expiry": "2027-04-11",
+      "qty": 24,
+      "picked": 24,
+      "status": "done",
+      "pickedAt": "2027-03-04T03:34:00.000Z"
+    }
+  ]
+}

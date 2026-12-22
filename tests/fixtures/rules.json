@@ -1,0 +1,506 @@
+{
+  "items": [
+    {
+      "id": "GS1-FORMAT",
+      "area": "scanning",
+      "title": "Well-formed element strings",
+      "rule": "Fixed-length AIs have exactly their length, numeric AIs hold digits only, variable fields (10, 21, 30, 37) are 1 to their maximum length and end at a group separator or the end. A GS1 scan must carry (01), (02) or (00), and never both (01) and (02). Plain text that does not start like a GS1 string is treated as text (a bin label or SKU).",
+      "example": "\"(01)09501101530003(10)\" (empty lot) is refused; \"A-01-02\" is text.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-CHECK",
+      "area": "scanning",
+      "title": "Check digits",
+      "rule": "GTIN-8/12/13/14 and SSCC check digits are verified with the GS1 mod-10 algorithm.",
+      "example": "09501101530003 is valid; 09501101530004 is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-DATE",
+      "area": "scanning",
+      "title": "Valid dates",
+      "rule": "Date AIs (11, 13, 15, 16, 17) are YYMMDD with a real month and day.",
+      "example": "(17)271301 (month 13) is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-DATE-00",
+      "area": "scanning",
+      "title": "Day 00 is the end of the month",
+      "rule": "A day of 00 means the last day of that month.",
+      "example": "(17)280200 is 2028-02-29 (a leap year).",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-CENTURY",
+      "area": "scanning",
+      "title": "Two-digit years",
+      "rule": "The century is chosen so the year lies from 49 years before to 50 years after the current year.",
+      "example": "In 2027, 76 is 2076 and 78 is 1978.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-UNKNOWN-AI",
+      "area": "scanning",
+      "title": "Unknown AIs",
+      "rule": "In a raw scan an unsupported AI is refused, because its length is unknown and the rest cannot be read safely. In the bracketed form it is ignored and listed.",
+      "example": "Raw (91)… is refused; (01)…(91)ABC is read with 91 listed as ignored.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "GS1-DUPLICATE",
+      "area": "scanning",
+      "title": "Repeated AIs must agree",
+      "rule": "An AI may repeat only with the same value.",
+      "example": "(10)A(10)B is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "SCAN-RESOLVE",
+      "area": "scanning",
+      "title": "From barcode to product",
+      "rule": "The GTIN (01), or the content GTIN (02), names one product and one pack size. A count (30/37) multiplies the pack. Best-before (15/16) is used as the expiry when there is no (17).",
+      "example": "A case GTIN of 12 with (37)5 is 60 units.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "UNIT-PACK",
+      "area": "scanning",
+      "title": "Whole base units",
+      "rule": "Quantities are whole base units; a pack holds at least one unit; nothing is stored in packs.",
+      "example": "2 cases of 12 are stored as 24.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "RCV-OVER",
+      "area": "receiving",
+      "title": "Over-receipt tolerance",
+      "rule": "A line may receive at most expected + floor(expected × tolerance%) units in total, damaged units included.",
+      "example": "Expected 100 with 5% tolerance: 105 is accepted, 106 is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "RCV-LOT",
+      "area": "receiving",
+      "title": "Lots and expiry when tracked",
+      "rule": "Lot-tracked products need a lot code; expiry-tracked products also need an expiry date. Products without lots ignore any lot in the scan.",
+      "example": "Receiving yoghurt without (17) is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "LOT-EXPIRY",
+      "area": "receiving",
+      "title": "One expiry per lot",
+      "rule": "A lot code of a product keeps the expiry date it was first received with.",
+      "example": "Lot L1 recorded as 2027-06-30, then scanned with 2027-07-31, is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "RCV-EXPIRED",
+      "area": "receiving",
+      "title": "Expired goods go to quarantine",
+      "rule": "Stock that is already expired can only be received as damaged, which puts it in quarantine.",
+      "example": "Expiry yesterday, not marked damaged: refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "RCV-LINE",
+      "area": "receiving",
+      "title": "Only expected products",
+      "rule": "A receipt receives only the products on its lines, into the warehouse's receiving bin (or quarantine when damaged).",
+      "example": "Scanning a product not on the receipt is refused with NOT_ON_RECEIPT.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "PUT-QUARANTINE",
+      "area": "putaway",
+      "title": "Damaged stock to quarantine",
+      "rule": "Damaged stock is suggested into the first open quarantine bin.",
+      "example": "Damaged cartons go to Q-01.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PUT-PICKFACE",
+      "area": "putaway",
+      "title": "The pick face first, if it fits",
+      "rule": "If the product has a pick face and the whole quantity fits under its max, suggest the pick face.",
+      "example": "Pick face max 48 holding 20: 24 more go there; 30 more do not.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PUT-CONSOLIDATE",
+      "area": "putaway",
+      "title": "Next to the same lot",
+      "rule": "Otherwise, suggest a storage bin that already holds the same product and lot (lowest pick sequence).",
+      "example": "Lot L1 already in B-03: put more L1 into B-03.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PUT-EMPTY",
+      "area": "putaway",
+      "title": "An empty bin",
+      "rule": "Otherwise, suggest an empty storage bin, in the pick face's zone first, by pick sequence. Frozen and held bins are never suggested.",
+      "example": "No pick face fit and no same lot: the first empty bin in zone A.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PUT-NONE",
+      "area": "putaway",
+      "title": "No suggestion",
+      "rule": "When no bin qualifies, there is no suggestion and the operator chooses.",
+      "example": "Every storage bin is occupied or frozen.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ALLOC-BINS",
+      "area": "allocation",
+      "title": "Only storage and pick bins",
+      "rule": "Stock in receiving, staging and quarantine bins is never promised to orders.",
+      "example": "100 units in RECV are not allocated.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ALLOC-FEFO",
+      "area": "allocation",
+      "title": "First expiry, first out",
+      "rule": "Allocation takes the earliest expiry first (stock without expiry last); then pick faces before storage; then the bin with less available stock; then pick sequence and bin code.",
+      "example": "Lot expiring in May is allocated before the lot expiring in June, even from a storage bin.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ALLOC-RESERVED",
+      "area": "allocation",
+      "title": "Available means not reserved",
+      "rule": "Available = on hand − reserved; reserved stock is never promised twice.",
+      "example": "On hand 10, reserved 7: 3 can be allocated.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ALLOC-PARTIAL",
+      "area": "allocation",
+      "title": "Partial allocation",
+      "rule": "Allocation takes what is available and reports the rest as short; it never fails for lack of stock.",
+      "example": "Ordered 50, 32 available: 32 allocated, 18 short.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ALLOC-SHELF-LIFE",
+      "area": "allocation",
+      "title": "Minimum remaining shelf life",
+      "rule": "An order with a minimum shelf life of N days only gets stock expiring at least N days after today.",
+      "example": "N = 30 on 2027-03-01: a lot expiring 2027-03-20 is skipped.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "EXP-USABLE",
+      "area": "allocation",
+      "title": "Expired stock is not used",
+      "rule": "Stock is usable while today is before its expiry date; on the expiry date it is expired.",
+      "example": "Expiry 2027-03-01 is not allocated on 2027-03-01.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "HOLD-BLOCKS",
+      "area": "allocation",
+      "title": "Held and frozen stock is skipped",
+      "rule": "Stock in a held bin, of a held lot, or in a bin being counted is not allocated; each skip names its reason.",
+      "example": "Lot L2 on quality hold: allocation skips it with reason held.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "CONC-LAST-UNIT",
+      "area": "allocation",
+      "title": "The last unit is promised once",
+      "rule": "Allocation locks the product's balance rows in a fixed order and rechecks availability under the lock; a check constraint keeps reserved ≤ on hand.",
+      "example": "Two orders race for the last carton: one gets it, the other is short.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "PICK-SCAN",
+      "area": "picking",
+      "title": "Scan what the task says",
+      "rule": "The scanned bin, product and lot must be the task's; another lot of the same product is refused.",
+      "example": "Task says lot L1; scanning L2 is refused with WRONG_PICK.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PICK-OVER",
+      "area": "picking",
+      "title": "No over-picking",
+      "rule": "A pick is a whole number from 0 to what remains on the task; fewer than remaining is a short pick.",
+      "example": "Task of 6: 7 is refused, 4 is short.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PICK-STAGE",
+      "area": "picking",
+      "title": "Picked stock goes to staging",
+      "rule": "A pick moves stock from the bin to the warehouse's staging bin and releases the reservation it used.",
+      "example": "Pick 6 from A-01: A-01 on hand −6 and reserved −6; STAGE on hand +6.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "PICK-SHORT",
+      "area": "picking",
+      "title": "Short picks",
+      "rule": "A short pick releases the rest of the task, plans a count of that bin, and tries to allocate the shortfall from other bins.",
+      "example": "Short by 2 in A-01: a count of A-01 is planned and 2 are allocated from B-02.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "SHIP-PICKED",
+      "area": "shipping",
+      "title": "Ship what was picked",
+      "rule": "Shipping removes exactly the picked lots from staging; nothing else leaves the warehouse.",
+      "example": "Picked 6 of L1 and 4 of L2: shipping posts those two movements out of STAGE.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "SHIP-SHORT",
+      "area": "shipping",
+      "title": "Short shipments need a supervisor",
+      "rule": "An order with lines picked short can only be packed and shipped by someone who manages orders.",
+      "example": "An operator packing an order missing 2 units is refused.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "ORD-CANCEL",
+      "area": "shipping",
+      "title": "Cancelling releases stock",
+      "rule": "An order can be cancelled until something is picked; cancelling releases all its reservations.",
+      "example": "Cancel an allocated order: reserved goes back to 0.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/outbound.test.ts"
+    },
+    {
+      "id": "LEDGER-APPEND",
+      "area": "stock",
+      "title": "The ledger is append-only",
+      "rule": "Stock movements and audit events can never be updated or deleted (a database trigger refuses it).",
+      "example": "UPDATE stock_movements … fails with SQLSTATE 55000.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "LEDGER-BALANCE",
+      "area": "stock",
+      "title": "Balances are the ledger",
+      "rule": "Each balance equals the sum of its movements, is written in the same transaction, and is never negative (a check constraint).",
+      "example": "After a day of receiving, picking and counting, every balance matches its movements.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "STOCK-ASOF",
+      "area": "stock",
+      "title": "Stock on any date",
+      "rule": "Stock as of a date is the sum of movements up to the end of that date in the warehouse's time zone.",
+      "example": "Stock on 2027-03-01 does not include the receipt of 2027-03-02.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "MOVE-AVAILABLE",
+      "area": "stock",
+      "title": "Only unreserved stock moves",
+      "rule": "A move takes only available stock, never into a receiving bin, and never from quarantine without the right to release holds.",
+      "example": "On hand 10, reserved 8: moving 3 is refused with STOCK_RESERVED.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "BIN-FROZEN",
+      "area": "stock",
+      "title": "Bins being counted are frozen",
+      "rule": "While a count is in progress nothing moves into or out of the bin.",
+      "example": "Moving stock into a bin being counted is refused with BIN_FROZEN.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "ADJ-REASON",
+      "area": "stock",
+      "title": "Adjustments need a reason",
+      "rule": "An adjustment needs a reason code (and a note for other); it may not take on hand below zero or below what is reserved.",
+      "example": "Adjust −5 with reason damaged: recorded and audited.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "HOLD-DEALLOC",
+      "area": "stock",
+      "title": "A hold releases open allocations",
+      "rule": "Putting a lot or bin on hold cancels the open pick tasks on that stock; their orders go back to be allocated again.",
+      "example": "Hold lot L1 with 6 allocated: the task is cancelled and the order line is short 6.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "IDEM-REPLAY",
+      "area": "stock",
+      "title": "Scans are idempotent",
+      "rule": "A scanner command with an Idempotency-Key that was already processed returns the first answer without posting again; the same key with a different body is refused.",
+      "example": "The same receive scan sent twice posts one movement.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "COUNT-MISSING",
+      "area": "counts",
+      "title": "Not counted means zero",
+      "rule": "A product and lot expected in the bin but not counted is counted as zero.",
+      "example": "Expected L1 12 and L2 5, counted only L1 12: L2 differs by −5.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "COUNT-FOUND",
+      "area": "counts",
+      "title": "Found stock",
+      "rule": "A product and lot counted but not expected is found stock with expected zero.",
+      "example": "Counted 3 of L9 that the system did not have: +3.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "COUNT-RECOUNT",
+      "area": "counts",
+      "title": "Recount above tolerance",
+      "rule": "A line may differ by max(units, floor(expected × percent%)) without a recount; a larger difference on the first count asks for a blind recount.",
+      "example": "Tolerance 2 units or 5%: expected 100, counted 94 (−6 > 5) needs a recount.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "COUNT-FLOW",
+      "area": "counts",
+      "title": "What a count leads to",
+      "rule": "No difference posts at once (nothing changes). A first count beyond tolerance goes to recount. Any other difference waits for a supervisor's review.",
+      "example": "Recount still differs by 1: review.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "COUNT-BLIND",
+      "area": "counts",
+      "title": "Blind counting",
+      "rule": "Counters never see the expected quantities; only reviewers do, once the count is submitted.",
+      "example": "GET of a count in progress has no expected quantities for an operator.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "COUNT-BUSY",
+      "area": "counts",
+      "title": "No counting under open picks",
+      "rule": "A count starts only when the bin has no open pick tasks; then the bin is frozen until the count ends.",
+      "example": "Starting a count in a bin with an open task is refused with COUNT_BUSY.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "COUNT-SELF",
+      "area": "counts",
+      "title": "Nobody approves their own count",
+      "rule": "A supervisor who counted the bin (first count or recount) cannot approve its difference.",
+      "example": "A supervisor counts and tries to approve: refused with SELF_APPROVAL.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "COUNT-POST",
+      "area": "counts",
+      "title": "Approval sets the counted quantities",
+      "rule": "Approving posts one count movement per differing line, so the bin's balances equal the final count.",
+      "example": "Expected 12, counted 10: a −2 count movement; the bin then holds 10.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "REPL-TRIGGER",
+      "area": "replenishment",
+      "title": "Top up at or below min",
+      "rule": "A pick face holding its min or less is topped up to its max; a frozen pick face is not.",
+      "example": "Min 10, max 48, holding 8: move 40.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "REPL-SOURCE",
+      "area": "replenishment",
+      "title": "From storage, first expiry first",
+      "rule": "Replenishment takes from storage bins only, first expiry first, skipping held, frozen and expired stock; it moves only what exists.",
+      "example": "Need 40, storage has 25: a task for 25.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "REPL-ONE-OPEN",
+      "area": "replenishment",
+      "title": "One open task per pick face",
+      "rule": "A pick face rule has at most one open replenishment task (a unique index).",
+      "example": "Planning twice creates one task.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/stock.test.ts"
+    },
+    {
+      "id": "RCV-FLOW",
+      "area": "lifecycle",
+      "title": "Receipts",
+      "rule": "open → receiving → closed; only an open receipt (nothing received) can be cancelled.",
+      "example": "Cancelling a receipt with received lines is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "ORD-FLOW",
+      "area": "lifecycle",
+      "title": "Orders",
+      "rule": "draft → released → allocated → picking → picked → packed → shipped; allocated may go back to released (everything deallocated); cancel from draft, released or allocated.",
+      "example": "Packing an order that is still picking is refused.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "PICK-FLOW",
+      "area": "lifecycle",
+      "title": "Pick tasks",
+      "rule": "open → done | short | cancelled.",
+      "example": "A done task cannot be picked again.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "REPL-FLOW",
+      "area": "lifecycle",
+      "title": "Replenishment tasks",
+      "rule": "open → done | cancelled.",
+      "example": "A cancelled task cannot be completed.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "HOLD-FLOW",
+      "area": "lifecycle",
+      "title": "Holds",
+      "rule": "active → released.",
+      "example": "A released hold cannot be released again.",
+      "verifiedBy": "golden"
+    },
+    {
+      "id": "WH-SCOPE",
+      "area": "access",
+      "title": "Warehouse scope",
+      "rule": "Owners see every warehouse. Supervisors, operators and viewers work only in warehouses they are assigned to; others answer 404.",
+      "example": "An operator of Jakarta asking for Surabaya's stock gets 404.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/security.test.ts"
+    },
+    {
+      "id": "ROLE-LIMITS",
+      "area": "access",
+      "title": "Role limits",
+      "rule": "Operators receive, move, pick, pack complete orders and count; supervisors also manage receipts, orders, products, holds, adjustments and approve counts; viewers only read; owners also manage members and warehouses and read the audit log.",
+      "example": "An operator posting an adjustment gets 403.",
+      "verifiedBy": "integration",
+      "test": "tests/integration/security.test.ts"
+    }
+  ]
+}

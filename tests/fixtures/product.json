@@ -1,0 +1,33 @@
+{
+  "id": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+  "sku": "MLK-UHT-1L",
+  "name": "UHT milk 1 l",
+  "baseUom": "EA",
+  "lotTracked": true,
+  "expiryTracked": true,
+  "active": true,
+  "barcodes": [
+    {
+      "gtin": "02000000001036",
+      "uom": "EA",
+      "packQty": 1
+    },
+    {
+      "gtin": "12000000001033",
+      "uom": "CS",
+      "packQty": 12
+    }
+  ],
+  "lots": [
+    {
+      "id": "57ac03ba-9892-4ad7-9db9-a1766c52f48a",
+      "code": "MK2701",
+      "expiry": "2027-04-11"
+    },
+    {
+      "id": "7af5bc8a-fc10-4d80-836c-23cebce18a67",
+      "code": "MK2702",
+      "expiry": "2027-06-05"
+    }
+  ]
+}

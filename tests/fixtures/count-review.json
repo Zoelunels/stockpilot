@@ -1,0 +1,22 @@
+{
+  "id": "63985c1d-d26b-421d-aed8-c2a53836a9ae",
+  "warehouseId": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "binId": "45d7ceb3-a101-4d67-bb00-ae6ed5af52c5",
+  "binCode": "A-05",
+  "status": "review",
+  "reason": "cycle",
+  "createdAt": "2027-03-15T01:00:00.000Z",
+  "countedByMe": false,
+  "rounds": 1,
+  "variance": [
+    {
+      "diff": -2,
+      "lotId": "97aa53fa-aaea-4be0-9edb-e20ca7ffe932",
+      "counted": 142,
+      "expected": 144,
+      "productId": "e33567e4-aed0-4674-ba5b-cc8aa9faea6f",
+      "sku": "YGT-200",
+      "lotCode": "YG0315"
+    }
+  ]
+}

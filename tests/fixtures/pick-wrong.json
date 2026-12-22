@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "WRONG_PICK",
+    "message": "That is not the bin on this task",
+    "requestId": "01cdd546-9624-42a9-9b41-fba97eed3b24",
+    "details": {
+      "rule": "PICK-SCAN"
+    }
+  }
+}

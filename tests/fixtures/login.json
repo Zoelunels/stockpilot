@@ -1,0 +1,9 @@
+{
+  "token": "redacted-token",
+  "expiresAt": "2027-03-15T11:00:00.000Z",
+  "user": {
+    "id": "2145ef1a-0e5c-48f5-ae9d-2c71e23bf236",
+    "email": "supervisor@demo.stockpilot.example",
+    "name": "Sinta Supervisor"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "635d8c55-200e-4584-becf-49abfa37cc0b",
+  "warehouseId": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "number": "SO-5007",
+  "customer": "Warung Kenanga (synthetic)",
+  "shipBy": "2027-03-16",
+  "minShelfLifeDays": 30,
+  "status": "released",
+  "packages": null,
+  "createdAt": "2027-03-15T01:00:00.000Z",
+  "shippedAt": null,
+  "lines": [
+    {
+      "id": "896d337e-c047-4d1d-b582-62d65efa612c",
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "qty": 36,
+      "picked": 0,
+      "shipped": 0,
+      "open": 0,
+      "short": 36
+    }
+  ],
+  "tasks": []
+}

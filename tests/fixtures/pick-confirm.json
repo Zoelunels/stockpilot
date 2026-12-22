@@ -1,0 +1,9 @@
+{
+  "taskId": "376eed2b-5044-4230-b13e-8ca66e089e03",
+  "outcome": "done",
+  "picked": 2,
+  "orderStatus": "picking",
+  "countPlanned": false,
+  "reallocated": [],
+  "replenishmentTaskId": null
+}

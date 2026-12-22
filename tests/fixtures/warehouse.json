@@ -1,0 +1,31 @@
+{
+  "id": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "code": "JKT1",
+  "name": "Jakarta DC (synthetic)",
+  "timeZone": "Asia/Jakarta",
+  "today": "2027-03-15",
+  "zones": [
+    {
+      "id": "0851c6ec-819d-4956-93b2-548091234326",
+      "code": "A",
+      "name": "Racking"
+    },
+    {
+      "id": "08be9e26-5c17-49c5-9221-077b42d6f26b",
+      "code": "DOCK",
+      "name": "Dock"
+    },
+    {
+      "id": "19d80ae8-0cce-4c17-9d6c-b5776eb6d8ee",
+      "code": "P",
+      "name": "Pick faces"
+    }
+  ],
+  "counts": {
+    "bins": 13,
+    "openReceipts": 1,
+    "openOrders": 2,
+    "activeCounts": 2,
+    "openReplenishments": 3
+  }
+}

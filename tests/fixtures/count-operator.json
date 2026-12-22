@@ -1,0 +1,12 @@
+{
+  "id": "63985c1d-d26b-421d-aed8-c2a53836a9ae",
+  "warehouseId": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "binId": "45d7ceb3-a101-4d67-bb00-ae6ed5af52c5",
+  "binCode": "A-05",
+  "status": "review",
+  "reason": "cycle",
+  "createdAt": "2027-03-15T01:00:00.000Z",
+  "countedByMe": true,
+  "rounds": 1,
+  "variance": null
+}

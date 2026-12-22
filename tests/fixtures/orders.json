@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "8cb1f0e1-2495-48ef-a717-0821d221be9f",
+      "number": "SO-5006",
+      "customer": "Toko Melati (synthetic)",
+      "shipBy": "2027-03-15",
+      "status": "allocated",
+      "createdAt": "2027-03-15T01:00:00.000Z",
+      "qty": 84,
+      "picked": 0,
+      "openTasks": 4
+    },
+    {
+      "id": "635d8c55-200e-4584-becf-49abfa37cc0b",
+      "number": "SO-5007",
+      "customer": "Warung Kenanga (synthetic)",
+      "shipBy": "2027-03-16",
+      "status": "draft",
+      "createdAt": "2027-03-15T01:00:00.000Z",
+      "qty": 36,
+      "picked": 0,
+      "openTasks": 0
+    },
+    {
+      "id": "8510c612-1ada-4315-9659-8492bc3e839d",
+      "number": "SO-5001",
+      "customer": "Warung Kenanga (synthetic)",
+      "shipBy": null,
+      "status": "shipped",
+      "createdAt": "2027-03-04T03:00:00.000Z",
+      "qty": 72,
+      "picked": 72,
+      "openTasks": 0
+    },
+    {
+      "id": "431a2953-b4e1-44b9-b589-1e286d24c1bb",
+      "number": "SO-5002",
+      "customer": "Mart Cempaka (synthetic)",
+      "shipBy": null,
+      "status": "shipped",
+      "createdAt": "2027-03-06T03:00:00.000Z",
+      "qty": 140,
+      "picked": 140,
+      "openTasks": 0
+    },
+    {
+      "id": "1211d7e5-8ac6-49c7-9bec-e9db457095fe",
+      "number": "SO-5003",
+      "customer": "Toko Melati (synthetic)",
+      "shipBy": null,
+      "status": "shipped",
+      "createdAt": "2027-03-08T03:00:00.000Z",
+      "qty": 84,
+      "picked": 84,
+      "openTasks": 0
+    },
+    {
+      "id": "cadda7b2-5e42-48a3-8138-de54a420ea9c",
+      "number": "SO-5004",
+      "customer": "Warung Kenanga (synthetic)",
+      "shipBy": null,
+      "status": "shipped",
+      "createdAt": "2027-03-10T03:00:00.000Z",
+      "qty": 30,
+      "picked": 30,
+      "openTasks": 0
+    },
+    {
+      "id": "3556918a-3057-4f6b-834a-e235e60aa5d7",
+      "number": "SO-5005",
+      "customer": "Mart Cempaka (synthetic)",
+      "shipBy": null,
+      "status": "shipped",
+      "createdAt": "2027-03-12T03:00:00.000Z",
+      "qty": 84,
+      "picked": 84,
+      "openTasks": 0
+    }
+  ]
+}

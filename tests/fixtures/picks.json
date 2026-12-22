@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "id": "376eed2b-5044-4230-b13e-8ca66e089e03",
+      "orderId": "8cb1f0e1-2495-48ef-a717-0821d221be9f",
+      "orderNumber": "SO-5006",
+      "binId": "217f99a7-41d7-4c61-9192-bc328518f4b5",
+      "binCode": "P-02",
+      "pickSeq": 2,
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "lotId": "57ac03ba-9892-4ad7-9db9-a1766c52f48a",
+      "lotCode": "MK2701",
+      "expiry": "2027-04-11",
+      "remaining": 2
+    },
+    {
+      "id": "8f173509-c4b9-411c-9eca-081b088c9e03",
+      "orderId": "8cb1f0e1-2495-48ef-a717-0821d221be9f",
+      "orderNumber": "SO-5006",
+      "binId": "5c65c3ae-c977-4f41-9664-fc1f2ba70d96",
+      "binCode": "A-01",
+      "pickSeq": 10,
+      "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "name": "Mineral water 600 ml",
+      "lotId": null,
+      "lotCode": null,
+      "expiry": null,
+      "remaining": 24
+    },
+    {
+      "id": "8afc8543-1293-4dd9-9a3a-239f26947913",
+      "orderId": "8cb1f0e1-2495-48ef-a717-0821d221be9f",
+      "orderNumber": "SO-5006",
+      "binId": "7091df35-9d2f-4f33-9fd6-87e20b70e1a5",
+      "binCode": "A-02",
+      "pickSeq": 20,
+      "productId": "87247f3b-6a3b-40f5-b707-9d4ddd8a585d",
+      "sku": "NDL-CUP",
+      "name": "Cup noodles",
+      "lotId": "bea612b0-284b-407d-915c-6fd0a0596400",
+      "lotCode": "ND1102",
+      "expiry": "2027-08-29",
+      "remaining": 48
+    },
+    {
+      "id": "a9d4fdb7-051a-434c-9c50-0b60d450472a",
+      "orderId": "8cb1f0e1-2495-48ef-a717-0821d221be9f",
+      "orderNumber": "SO-5006",
+      "binId": "aaeac2bc-b421-4ec6-bf92-05f87e27a7c1",
+      "binCode": "A-03",
+      "pickSeq": 30,
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "lotId": "57ac03ba-9892-4ad7-9db9-a1766c52f48a",
+      "lotCode": "MK2701",
+      "expiry": "2027-04-11",
+      "remaining": 10
+    },
+    {
+      "id": "79453188-7cf3-47b7-810d-789e9e4487a2",
+      "orderId": "635d8c55-200e-4584-becf-49abfa37cc0b",
+      "orderNumber": "SO-5007",
+      "binId": "40a1b714-f470-42d2-9821-991f240ae1c4",
+      "binCode": "A-04",
+      "pickSeq": 40,
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "lotId": "7af5bc8a-fc10-4d80-836c-23cebce18a67",
+      "lotCode": "MK2702",
+      "expiry": "2027-06-05",
+      "remaining": 36
+    }
+  ]
+}

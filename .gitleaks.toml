@@ -1,0 +1,10 @@
+# Extends the default ruleset. Only intentionally fake test values are allowlisted.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder token in captured fixtures and the fake token used by component tests"
+regexes = [
+  '''redacted-token''',
+  '''test-token''',
+]

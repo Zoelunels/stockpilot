@@ -1,0 +1,160 @@
+{
+  "items": [
+    {
+      "id": "e3217c1f-5dc9-4b3f-88e2-5cb4d560c931",
+      "code": "QUAR",
+      "type": "quarantine",
+      "pickSeq": 0,
+      "zoneId": "08be9e26-5c17-49c5-9221-077b42d6f26b",
+      "zoneCode": "DOCK",
+      "onHand": 0,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "66dafb83-efa7-4e8d-b158-eeb3dd5809e9",
+      "code": "RECV",
+      "type": "receiving",
+      "pickSeq": 0,
+      "zoneId": "08be9e26-5c17-49c5-9221-077b42d6f26b",
+      "zoneCode": "DOCK",
+      "onHand": 120,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "b93de2d9-6430-41c3-a969-b63da8415825",
+      "code": "STAGE",
+      "type": "staging",
+      "pickSeq": 0,
+      "zoneId": "08be9e26-5c17-49c5-9221-077b42d6f26b",
+      "zoneCode": "DOCK",
+      "onHand": 0,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "ee8d4a0f-0579-4f0f-a450-65a0599a61b8",
+      "code": "P-01",
+      "type": "pick",
+      "pickSeq": 1,
+      "zoneId": "19d80ae8-0cce-4c17-9d6c-b5776eb6d8ee",
+      "zoneCode": "P",
+      "onHand": 0,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "217f99a7-41d7-4c61-9192-bc328518f4b5",
+      "code": "P-02",
+      "type": "pick",
+      "pickSeq": 2,
+      "zoneId": "19d80ae8-0cce-4c17-9d6c-b5776eb6d8ee",
+      "zoneCode": "P",
+      "onHand": 2,
+      "reserved": 2,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "b95fff08-c997-4970-9c48-09aa37416b92",
+      "code": "P-03",
+      "type": "pick",
+      "pickSeq": 3,
+      "zoneId": "19d80ae8-0cce-4c17-9d6c-b5776eb6d8ee",
+      "zoneCode": "P",
+      "onHand": 0,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "2b93c8f8-524c-4aeb-84a2-78f221620eaa",
+      "code": "P-04",
+      "type": "pick",
+      "pickSeq": 4,
+      "zoneId": "19d80ae8-0cce-4c17-9d6c-b5776eb6d8ee",
+      "zoneCode": "P",
+      "onHand": 0,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "5c65c3ae-c977-4f41-9664-fc1f2ba70d96",
+      "code": "A-01",
+      "type": "storage",
+      "pickSeq": 10,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 468,
+      "reserved": 24,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "7091df35-9d2f-4f33-9fd6-87e20b70e1a5",
+      "code": "A-02",
+      "type": "storage",
+      "pickSeq": 20,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 390,
+      "reserved": 48,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "aaeac2bc-b421-4ec6-bf92-05f87e27a7c1",
+      "code": "A-03",
+      "type": "storage",
+      "pickSeq": 30,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 64,
+      "reserved": 10,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "40a1b714-f470-42d2-9821-991f240ae1c4",
+      "code": "A-04",
+      "type": "storage",
+      "pickSeq": 40,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 96,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    },
+    {
+      "id": "45d7ceb3-a101-4d67-bb00-ae6ed5af52c5",
+      "code": "A-05",
+      "type": "storage",
+      "pickSeq": 50,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 144,
+      "reserved": 0,
+      "frozen": true,
+      "held": false
+    },
+    {
+      "id": "7d66bd9c-e99c-4116-a610-93ab128aea54",
+      "code": "A-06",
+      "type": "storage",
+      "pickSeq": 60,
+      "zoneId": "0851c6ec-819d-4956-93b2-548091234326",
+      "zoneCode": "A",
+      "onHand": 120,
+      "reserved": 0,
+      "frozen": false,
+      "held": false
+    }
+  ]
+}

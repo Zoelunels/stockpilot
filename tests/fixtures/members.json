@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "userId": "ba94bcee-ec51-4a61-b153-0d5f15e5982e",
+      "email": "operator@demo.stockpilot.example",
+      "name": "Ojak Operator",
+      "role": "operator",
+      "warehouseIds": [
+        "12258644-8c02-4bf2-bb88-5d63fb539f64"
+      ]
+    },
+    {
+      "userId": "66f7c671-8e18-4fcc-ae46-44d59d10dad4",
+      "email": "owner@demo.stockpilot.example",
+      "name": "Oskar Owner",
+      "role": "owner",
+      "warehouseIds": []
+    },
+    {
+      "userId": "2145ef1a-0e5c-48f5-ae9d-2c71e23bf236",
+      "email": "supervisor@demo.stockpilot.example",
+      "name": "Sinta Supervisor",
+      "role": "supervisor",
+      "warehouseIds": [
+        "12258644-8c02-4bf2-bb88-5d63fb539f64"
+      ]
+    },
+    {
+      "userId": "48f755f7-1d1e-48cc-831d-3ed38307a1c4",
+      "email": "viewer@demo.stockpilot.example",
+      "name": "Vera Viewer",
+      "role": "viewer",
+      "warehouseIds": [
+        "12258644-8c02-4bf2-bb88-5d63fb539f64"
+      ]
+    }
+  ]
+}

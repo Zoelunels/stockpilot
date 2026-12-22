@@ -1,0 +1,34 @@
+{
+  "id": "dc5ecd93-ebc2-48c9-bfcf-df56ea610c73",
+  "warehouseId": "12258644-8c02-4bf2-bb88-5d63fb539f64",
+  "number": "PO-24002",
+  "supplier": "Sumber Segar (synthetic)",
+  "expectedDate": "2027-03-15",
+  "status": "receiving",
+  "createdAt": "2027-03-15T01:00:00.000Z",
+  "closedAt": null,
+  "lines": [
+    {
+      "id": "65b93c99-c71c-4ec2-a2cd-1dc4f2cef0e7",
+      "productId": "8408dbe8-5b2c-4ef8-b3ea-3a3a9c2ac849",
+      "sku": "MLK-UHT-1L",
+      "name": "UHT milk 1 l",
+      "lotTracked": true,
+      "expiryTracked": true,
+      "expected": 72,
+      "received": 0,
+      "damaged": 0
+    },
+    {
+      "id": "8843e7fb-ab50-4863-a4c8-c38c0b051ac3",
+      "productId": "8bfcf956-6172-404d-8e4b-b80c1062fcd5",
+      "sku": "WTR-600",
+      "name": "Mineral water 600 ml",
+      "lotTracked": false,
+      "expiryTracked": false,
+      "expected": 240,
+      "received": 120,
+      "damaged": 0
+    }
+  ]
+}

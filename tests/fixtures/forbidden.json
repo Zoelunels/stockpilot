@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Your role does not allow this action",
+    "requestId": "7531d79a-2f50-4454-a295-0778c8c598d4"
+  }
+}

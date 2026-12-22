@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "dc5ecd93-ebc2-48c9-bfcf-df56ea610c73",
+      "number": "PO-24002",
+      "supplier": "Sumber Segar (synthetic)",
+      "expectedDate": "2027-03-15",
+      "status": "receiving",
+      "createdAt": "2027-03-15T01:00:00.000Z",
+      "expected": 312,
+      "received": 120
+    }
+  ]
+}
